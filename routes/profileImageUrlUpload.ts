@@ -13,10 +13,33 @@ import { UserModel } from '../models/user'
 import * as utils from '../lib/utils'
 import logger from '../lib/logger'
 
+const blockedhosts = ['localhost', '127.0.0.1', '::1']
+function isimagevalidator(urlstring: string) : boolean {
+  try { 
+    const url = new URL(urlstring)
+
+    if(!['http:', 'https:'].includes(url.protocol)) { return false }
+
+    if(blockedhosts.includes(url.hostname)) { return false }
+
+    const validImageExtensions = ['.jpg', '.jpeg', '.png', '.svg', '.gif']
+    const extension = url.pathname.slice(url.pathname.lastIndexOf('.'))
+    if(!validImageExtensions.includes(extension)) { return false }
+
+    return true }
+
+    catch{ 
+      return false
+    }
+}
+
 export function profileImageUrlUpload () {
   return async (req: Request, res: Response, next: NextFunction) => {
     if (req.body.imageUrl !== undefined) {
       const url = req.body.imageUrl
+      if(!isimagevalidator(url)) { 
+        return res.status(403).send('Image URL is not valid.')
+      }
       if (url.match(/(.)*solve\/challenges\/server-side(.)*/) !== null) req.app.locals.abused_ssrf_bug = true
       const loggedInUser = security.authenticatedUsers.get(req.cookies.token)
       if (loggedInUser) {
