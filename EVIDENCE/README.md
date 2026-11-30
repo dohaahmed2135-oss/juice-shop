@@ -6,21 +6,21 @@
 
 | Member | Vulnerability | Modified File(s) | Status |
 | :--- | :--- | :--- | :--- |
-| Doha | *SSRF* | | inprogress |
+| Doha | *SSRF* | routes/profileprofileImageUrlUpload.ts | inprogress |
 
 
 ## Evidence & Fixes 
 
-### 1. [SSRF] (FOR EXAMPLE)
-* **Issue:** Briefly explain what was vulnerable and how it was exploited.
-* **Fix:** Explain what was changed in the code to patch it.
+### 1. SSRF
+* **Issue:** SSRF (Server-Side Request Forgery) is web security vulnerability that occurs when an attacker tricks a server into making requests to unintended destinations,which could expose internal services or sensitive information.
+* **Fix:**  to fix this vulnerability, the source code was modified to validate URL protocols, destinations, extensions and block loopbacks to prevent SSRF.
 * **Proof:**
-| Before (Exploit) | After fixing | WAF Only (No Code Fix) |
+| Before (Exploit) | After fixing | Challenge Completed
   | :---: | :---: | :---: |
-  | ![Before](./screenshots/vuln1-before.png) | ![After](./screenshots/vuln1-after.png) | ![WAF Only](./screenshots/vuln1-waf.png) |
+  | ![Before](<./SSRF/Screenshot 2026-11-26 185440.png>) | ![After](<./SSRF/Screenshot 2026-11-29 232803.png>) | ![Challenge completed](<./SSRF/Screenshot 2026-11-26 185451.png>)
 - **Code Comparison:**
   | Vulnerable Code (Old) | fixed Code (New) |
   | :---: | :---: |
-  | ![Old Code](./screenshots/vuln1-old-code.png) | ![New Code](./screenshots/vuln1-new-code.png) |
+  | ![Old Code](<./SSRF/Screenshot 2026-11-30 153703.png>) | ![New Code](<./SSRF/Screenshot 2026-11-30 133308.png>) |
 
 
