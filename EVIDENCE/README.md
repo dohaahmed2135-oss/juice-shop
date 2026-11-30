@@ -11,7 +11,7 @@
 
 ## Evidence & Fixes 
 
-### 1. [SSRF]
+### 1. SSRF
 * **Issue:** SSRF (Server-Side Request Forgery) is web security vulnerability that occurs when an attacker tricks a server into making requests to unintended destinations,which could expose internal services or sensitive information.
 * **Fix:**  to fix this vulnerability, the source code was modified to validate URL protocols, destinations, extensions and block loopbacks to prevent SSRF.
 * **Proof:**
