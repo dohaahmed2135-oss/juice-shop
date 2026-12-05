@@ -17,9 +17,9 @@
 * **Proof:**
 | Before (Exploit) | After fixing | Challenge Completed
   | :---: | :---: | :---: |
-  | ![Before](<./SSRF/Screenshot 2026-11-26 185440.png>) | ![After](<./SSRF/Screenshot 2026-11-29 232803.png>) | ![Challenge completed](<./SSRF/Screenshot 2026-11-26 185451.png>)
+  | ![Before](<./EVIDENCE/SSRF/Screenshot 2026-11-26 185440.png>) | ![After](<./EVIDENCE/SSRF/Screenshot 2026-11-29 232803.png>) | ![Challenge completed](<./EVIDENCE/SSRF/Screenshot 2026-11-26 185451.png>)
 - **Code Comparison:**
   | Vulnerable Code (Old) | fixed Code (New) |
   | :---: | :---: |
-  | ![Old Code](<./SSRF/Screenshot 2026-11-30 153703.png>) | ![New Code](<./SSRF/Screenshot 2026-11-30 133308.png>) |
+  | ![Old Code](<./EVIDENCE/SSRF/Screenshot 2026-11-30 153703.png>) | ![New Code](<./EVIDENCE/SSRF/Screenshot 2026-11-30 133308.png>) |
 
