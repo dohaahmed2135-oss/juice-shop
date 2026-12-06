@@ -34,12 +34,12 @@
 
 | Before (Exploit) | After Fixing | WAF Only (No Code Fix) |
 | :---: | :---: | :---: |
-| ![Before](./screenshots/account-2-before-code-fix-(IDOR).png) | ![After](./screenshots/account-2-after-the-code-fix-(IDOR).png) | ![WAF Only](./screenshots/WAF-olny_protection-(IDOR).png) |
+| ![Before](./IDOR_Broken_authentication/account-2-before-code-fix-(IDOR).png) | ![After](./IDOR_Broken_authentication/account-2-after-the-code-fix-(IDOR).png) | ![WAF Only](./IDOR_Broken_authentication/WAF-olny_protection-(IDOR).png) |
 
 - **Code Comparison:**
 
 | Vulnerable Code (Old) | Fixed Code (New) |
 | :---: | :---: |
-| ![Old Code](./screenshots/old-code-(IDOR).png) | ![New Code](./screenshots/fixed-code-(IDOR).png) |
+| ![Old Code](./IDOR_Broken_authentication/old-code-(IDOR).png) | ![New Code](./IDOR_Broken_authentication/fixed-code-(IDOR).png) |
 
 
