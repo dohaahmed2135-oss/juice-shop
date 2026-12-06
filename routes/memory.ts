@@ -7,6 +7,8 @@ import { type Request, type Response, type NextFunction } from 'express'
 import { MemoryModel } from '../models/memory'
 import { UserModel } from '../models/user'
 
+import * as security from '../lib/insecurity'
+
 export function addMemory () {
   return async (req: Request, res: Response, next: NextFunction) => {
     const record = {
@@ -21,7 +23,16 @@ export function addMemory () {
 
 export function getMemories () {
   return async (req: Request, res: Response, next: NextFunction) => {
-    const memories = await MemoryModel.findAll({ include: [UserModel] })
+    const user = security.authenticatedUsers.from(req)
+    if (!user) {
+      res.status(401).json({ status: 'error', message: 'Unauthorized' })
+      return
+    }
+    const memories = await MemoryModel.findAll({
+      where: { UserId: user.data.id },
+      include: [UserModel]
+    })
     res.status(200).json({ status: 'success', data: memories })
   }
 }
+
