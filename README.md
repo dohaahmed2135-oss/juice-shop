@@ -14,7 +14,7 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
 | Member | Vulnerability | Modified File(s) | Status |
 | :--- | :--- | :--- | :--- |
 | Doha | *SSRF* | routes/profileImageUrlUpload.ts | Fixed - WAF-only comparison remaining |
-
+| Nada |	IDOR (Broken Access Control) |	routes/basket.ts |	Completed |
 
 ## Evidence & Fixes 
 
@@ -29,6 +29,26 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
   | Vulnerable Code (Old) | fixed Code (New) |
   | :---: | :---: |
   | ![Old Code](<./EVIDENCE/SSRF/Screenshot 2026-11-30 153703.png>) | ![New Code](<./EVIDENCE/SSRF/Screenshot 2026-11-30 133308.png>) |
+
+### 2. [IDOR – Broken Access Control]
+
+- **Issue:** An authenticated user could access another user's shopping basket by changing the basket ID in the request.
+
+- **Fix:** Added an authorization check in `routes/basket.ts` to compare the authenticated user's ID with the basket owner's ID.
+
+- **Proof:**
+
+| Before (Exploit) | After Fixing | WAF Only (No Code Fix) |
+| :---: | :---: | :---: |
+| ![Before](./EVIDENCE/IDOR_Broken_authentication/account-2-before-code-fix-(IDOR).png) | ![After](./EVIDENCE/IDOR_Broken_authentication/account-2-after-the-code-fix-(IDOR).png) | ![WAF Only](./EVIDENCE/IDOR_Broken_authentication/WAF-olny_protection-(IDOR).png) |
+
+- **Code Comparison:**
+
+| Vulnerable Code (Old) | Fixed Code (New) |
+| :---: | :---: |
+| ![Old Code](./EVIDENCE/IDOR_Broken_authentication/old-code-(IDOR).png) | ![New Code](./EVIDENCE/IDOR_Broken_authentication/fixed-code-(IDOR).png) |
+
+
 
 
   ## Acknowledgments
