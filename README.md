@@ -58,13 +58,13 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
 
 | Before (Exploit) | After Fixing | WAF Only (No Code Fix) |
 | :---: | :---: | :---: |
-| ![Before](./EVIDENCE/member3-bac/before-fix-test2-sees-test1-memory.jpeg) | ![After](./EVIDENCE/member3-bac/after-fix-test2-only-sees-own-memory.jpeg) | Pending — shared WAF environment (port 8090) currently unresponsive; comparison to be completed once resolved |
+| ![Before](<./EVIDENCE/Broken_access_control/before-fix-test2-sees-test1-memory.jpeg>) | ![After](<./EVIDENCE/Broken_access_control/after-fix-test2-only-sees-own-memory.jpeg>) | Pending — shared WAF environment (port 8090) currently unresponsive; comparison to be completed once resolved |
 
 - **Code Comparison:**
 
 | Vulnerable Code (Old) | Fixed Code (New) |
 | :---: | :---: |
-| `const memories = await MemoryModel.findAll({ include: [UserModel] })` | `const user = security.authenticatedUsers.from(req)` <br> `if (!user) { res.status(401)... }` <br> `const memories = await MemoryModel.findAll({ where: { UserId: user.data.id }, include: [UserModel] })` |
+| `const memories = await MemoryModel.findAll({ include: [UserModel] })` | `import * as security from '../lib/insecurity'` <br> `const user = security.authenticatedUsers.from(req)` <br> `if (!user) { res.status(401)... }` <br> `const memories = await MemoryModel.findAll({ where: { UserId: user.data.id }, include: [UserModel] })` |
 
 
 
