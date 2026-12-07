@@ -15,6 +15,7 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
 | :--- | :--- | :--- | :--- |
 | Doha | *SSRF* | routes/profileImageUrlUpload.ts | Fixed - WAF-only comparison remaining |
 | Nada |	IDOR (Broken Access Control) |	routes/basket.ts |	Completed |
+| Mariam | BAC (Broken Access Control) | routes/memory.ts, server.ts | Fixed - WAF-only comparison remaining |
 
 ## Evidence & Fixes 
 
@@ -47,6 +48,23 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
 | Vulnerable Code (Old) | Fixed Code (New) |
 | :---: | :---: |
 | ![Old Code](./EVIDENCE/IDOR_Broken_authentication/old-code-(IDOR).png) | ![New Code](./EVIDENCE/IDOR_Broken_authentication/fixed-code-(IDOR).png) |
+### 3. [Broken Access Control – Unauthorized Data Access]
+
+- **Issue:** The `/rest/memories` endpoint returned all users' private "memory" data to any authenticated user, with no check on who owned the data. Any logged-in user could retrieve other users' memory entries simply by calling the endpoint directly.
+
+- **Fix:** Modified `routes/memory.ts` to retrieve the requester's identity from their authenticated session token (`security.authenticatedUsers.from(req)`) and filter the database query to return only that user's own records (`where: { UserId: user.data.id }`). Unauthenticated requests are now rejected with a 401 response.
+
+- **Proof:**
+
+| Before (Exploit) | After Fixing | WAF Only (No Code Fix) |
+| :---: | :---: | :---: |
+| ![Before](./EVIDENCE/member3-bac/before-fix-test2-sees-test1-memory.jpeg) | ![After](./EVIDENCE/member3-bac/after-fix-test2-only-sees-own-memory.jpeg) | Pending — shared WAF environment (port 8090) currently unresponsive; comparison to be completed once resolved |
+
+- **Code Comparison:**
+
+| Vulnerable Code (Old) | Fixed Code (New) |
+| :---: | :---: |
+| `const memories = await MemoryModel.findAll({ include: [UserModel] })` | `const user = security.authenticatedUsers.from(req)` <br> `if (!user) { res.status(401)... }` <br> `const memories = await MemoryModel.findAll({ where: { UserId: user.data.id }, include: [UserModel] })` |
 
 
 
