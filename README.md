@@ -13,7 +13,7 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
 
 | Member | Vulnerability | Modified File(s) | Status |
 | :--- | :--- | :--- | :--- |
-| Doha | *SSRF* | routes/profileImageUrlUpload.ts | Fixed - WAF-only comparison remaining |
+| Doha | *SSRF* | routes/profileImageUrlUpload.ts | Completed |
 | Nada |	IDOR (Broken Access Control) |	routes/basket.ts |	Completed |
 | Mariam | BAC (Broken Access Control) | routes/memory.ts, server.ts | Fixed - WAF-only comparison remaining |
 
@@ -23,9 +23,9 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
 * **Issue:** SSRF (Server-Side Request Forgery) is web security vulnerability that occurs when an attacker tricks a server into making requests to unintended destinations,which could expose internal services or sensitive information.
 * **Fix:**  to fix this vulnerability, the source code was modified to validate URL protocols, destinations, extensions and block loopbacks to prevent SSRF.
 * **Proof:**
-| Before (Exploit) | After fixing | Challenge Completed
+| Before (Exploit) | After fixing | WAF only
   | :---: | :---: | :---: |
-  | ![Before](<./EVIDENCE/SSRF/Screenshot 2026-11-26 185440.png>) | ![After](<./EVIDENCE/SSRF/Screenshot 2026-11-29 232803.png>) | ![Challenge completed](<./EVIDENCE/SSRF/Screenshot 2026-11-26 185451.png>)
+  | ![Before](<./EVIDENCE/SSRF/Screenshot 2026-11-26 185440.png>) | ![After](<./EVIDENCE/SSRF/Screenshot 2026-11-29 232803.png>) |  ![WAF only](<./EVIDENCE/SSRF/Screenshot 2026-12-10 184023.png>) |
 - **Code Comparison:**
   | Vulnerable Code (Old) | fixed Code (New) |
   | :---: | :---: |
