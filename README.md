@@ -67,6 +67,35 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
 | `const memories = await MemoryModel.findAll({ include: [UserModel] })` | `import * as security from '../lib/insecurity'` <br> `const user = security.authenticatedUsers.from(req)` <br> `if (!user) { res.status(401)... }` <br> `const memories = await MemoryModel.findAll({ where: { UserId: user.data.id }, include: [UserModel] })` |
 
 
+## Rebuilding this project
+
+**To run the baseline (unpatched) application:**
+```bash
+git clone https://github.com/dohaahmed2135-oss/juice-shop.git
+cd juice-shop
+git checkout security_project
+docker build -t juice-shop-baseline .
+docker run -d -p 3000:3000 juice-shop-baseline
+docker compose up -d
+```
+Baseline: `localhost:3000` · Through the WAF: `localhost:8090`
+
+**To run a specific member's patched fix** (each vulnerability's fix lives in its own branch):
+```bash
+git checkout member6-ssrf        # swap in the branch for the fix you want
+docker build -t juice-shop-fixed-ssrf .
+docker run -d -p 3001:3000 juice-shop-fixed-ssrf
+```
+Patched (per branch): `localhost:3001`
+
+| Branch | Vulnerability |
+| --- | --- |
+| member1-sqli | SQL Injection |
+| XSS | XSS |
+| member3-bac | Broken Access Control |
+| member4-idor | IDOR |
+| SSRF | SSRF |
+| member5-Insecure-deserialization | Insecure Deserialization |
 
 
   ## Acknowledgments
