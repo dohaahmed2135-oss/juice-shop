@@ -82,7 +82,7 @@ Baseline: `localhost:3000` · Through the WAF: `localhost:8090`
 
 **To run a specific member's patched fix** (each vulnerability's fix lives in its own branch):
 ```bash
-git checkout member6-ssrf        # swap in the branch for the fix you want
+git checkout SSRF       # swap in the branch for the fix you want
 docker build -t juice-shop-fixed-ssrf .
 docker run -d -p 3001:3000 juice-shop-fixed-ssrf
 ```
