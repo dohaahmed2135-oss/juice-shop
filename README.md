@@ -73,7 +73,7 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
 ```bash
 git clone https://github.com/dohaahmed2135-oss/juice-shop.git
 cd juice-shop
-git checkout security_project
+git checkout master
 docker build -t juice-shop-baseline .
 docker run -d -p 3000:3000 juice-shop-baseline
 docker compose up -d
