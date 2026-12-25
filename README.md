@@ -16,6 +16,7 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
 | Doha | *SSRF* | routes/profileImageUrlUpload.ts | Completed |
 | Nada |	IDOR (Broken Access Control) |	routes/basket.ts |	Completed |
 | Mariam | BAC (Broken Access Control) | routes/memory.ts, server.ts | Fixed - WAF-only comparison remaining |
+| Rawan | SQL Injection (SQLi) | `routes/login.ts`, `routes/search.ts` | Completed |
 
 ## Evidence & Fixes 
 
@@ -66,6 +67,57 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
 | :---: | :---: |
 | `const memories = await MemoryModel.findAll({ include: [UserModel] })` | `import * as security from '../lib/insecurity'` <br> `const user = security.authenticatedUsers.from(req)` <br> `if (!user) { res.status(401)... }` <br> `const memories = await MemoryModel.findAll({ where: { UserId: user.data.id }, include: [UserModel] })` |
 
+### 4. SQL Injection (SQLi)
+
+#### Phase 1 — Login Authentication Bypass
+
+- **Issue:** User input was directly incorporated into the login SQL query, allowing authentication bypass.
+- **Fix:** Modified `routes/login.ts` using parameterized queries and bound parameters.
+
+**Proof:**
+
+| Before Fix | After Fix | WAF Only |
+| :---: | :---: | :---: |
+| ![Before Fix](<./EVIDENCE/member1-sqli/4-sqli-baseline-attack.png>) | ![After Fix](<./EVIDENCE/member1-sqli/7-sqli-patched-attack-failed.png>) | ![WAF Only](<./EVIDENCE/member1-sqli/9-sqli-waf-blocked.png>) |
+| Authentication bypass succeeded | Authentication bypass prevented | Request blocked (403) |
+
+**Code Comparison:**
+
+| Vulnerable Code | Fixed Code |
+| :---: | :---: |
+| ![Vulnerable Code](<./EVIDENCE/member1-sqli/01-sqli-original-code.png>) | ![Fixed Code](<./EVIDENCE/member1-sqli/02-sqli-fixed-code.png>) |
+| Direct string interpolation | Parameterized query with bound parameters |
+
+**Additional Evidence:**
+- Admin login succeeded (Baseline): ![Admin Login](<./EVIDENCE/member1-sqli/5-sqli-baseline-admin-login.png>)
+- Burp Suite response (Baseline): ![Burp Response](<./EVIDENCE/member1-sqli/6-sqli-baseline-burp-response.png>)
+- Patched attack failed (Attempt 2): ![Patched Attempt 2](<./EVIDENCE/member1-sqli/8-sqli-patched-attack-failed2.png>)
+- WAF blocked (Attempt 2): ![WAF Blocked 2](<./EVIDENCE/member1-sqli/10-sqli-waf-blocked2.png>)
+- Legitimate login works with WAF: ![WAF Legitimate Login](<./EVIDENCE/member1-sqli/11_WAF_Legitimate_Login.png>)
+- Rebuilt container running: ![Containers](<./EVIDENCE/member1-sqli/03-sqli-build-and-running-containers.png>)
+
+#### Phase 2 — Product Search SQL Injection
+
+- **Issue:** Search input was directly incorporated into the SQL query, allowing unauthorized database information disclosure.
+- **Fix:** Modified `routes/search.ts` using a parameterized query with a bound search parameter.
+
+**Proof:**
+
+| Before Fix | After Fix | WAF Only |
+| :---: | :---: | :---: |
+| ![Before Fix](<./EVIDENCE/member1-sqli/14-sqli-search-baseline attack.png>) | ![After Fix](<./EVIDENCE/member1-sqli/15-sqli-search-attack failed.png>) | ![WAF Only](<./EVIDENCE/member1-sqli/18-sqli-search-waf-blocked.png>) |
+| Unauthorized data disclosed | Empty data array returned | Request blocked (403) |
+
+**Code Comparison:**
+
+| Vulnerable Code | Fixed Code |
+| :---: | :---: |
+| ![Vulnerable Code](<./EVIDENCE/member1-sqli/12-sqli-search-original-code.png>) | ![Fixed Code](<./EVIDENCE/member1-sqli/13-sqli-search-fixed-code.png>) |
+| Direct string interpolation | Parameterized search query |
+
+**Additional Evidence:**
+- Patched Burp Suite response: ![Patched Burp Response](<./EVIDENCE/member1-sqli/16-sqli-search-patched-burp-response.png>)
+- Legitimate search works with WAF: ![WAF Legitimate Search](<./EVIDENCE/member1-sqli/17-sqli-search-waf-legitimate-search.png>)
 
 ## Rebuilding this project
 
