@@ -88,13 +88,6 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
 | ![Vulnerable Code](<./EVIDENCE/SQL_injection/01-sqli-original-code.png>) | ![Fixed Code](<./EVIDENCE/SQL_injection/02-sqli-fixed-code.png>) |
 | Direct string interpolation | Parameterized query with bound parameters |
 
-**Additional Evidence:**
-- Admin login succeeded (Baseline): ![Admin Login](<./EVIDENCE/SQL_injection/5-sqli-baseline-admin-login.png>)
-- Burp Suite response (Baseline): ![Burp Response](<./EVIDENCE/SQL_injection/6-sqli-baseline-burp-response.png>)
-- Patched attack failed (Attempt 2): ![Patched Attempt 2](<./EVIDENCE/SQL_injection/8-sqli-patched-attack-failed2.png>)
-- WAF blocked (Attempt 2): ![WAF Blocked 2](<./EVIDENCE/SQL_injection/10-sqli-waf-blocked2.png>)
-- Legitimate login works with WAF: ![WAF Legitimate Login](<./EVIDENCE/SQL_injection/11_WAF_Legitimate_Login.png>)
-- Rebuilt container running: ![Containers](<./EVIDENCE/SQL_injection/03-sqli-build-and-running-containers.png>)
 
 #### Phase 2 — Product Search SQL Injection
 
@@ -115,9 +108,6 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
 | ![Vulnerable Code](<./EVIDENCE/SQL_injection/12-sqli-search-original-code.png>) | ![Fixed Code](<./EVIDENCE/SQL_injection/13-sqli-search-fixed-code.png>) |
 | Direct string interpolation | Parameterized search query |
 
-**Additional Evidence:**
-- Patched Burp Suite response: ![Patched Burp Response](<./EVIDENCE/SQL_injection/16-sqli-search-patched-burp-response.png>)
-- Legitimate search works with WAF: ![WAF Legitimate Search](<./EVIDENCE/SQL_injection/17-sqli-search-waf-legitimate-search.png>)
 ## Rebuilding this project
 
 **To run the baseline (unpatched) application:**
