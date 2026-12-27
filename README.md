@@ -111,25 +111,22 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
 
 ## 5. Cross-Site Scripting (XSS)
 
-### Issue
+**Issue:** A Cross-Site Scripting (XSS) vulnerability was identified in the search function. User input was explicitly treated as trusted HTML using `bypassSecurityTrustHtml()`, allowing injected JavaScript to execute in the browser.
 
-A Cross-Site Scripting (XSS) vulnerability was identified in the search function. User input was explicitly treated as trusted HTML using `bypassSecurityTrustHtml()`, allowing injected JavaScript to execute in the browser.
-
-### Fix
-
-Modified `search-result.component.ts` to remove the unsafe trust bypass for the search query and treat user input as a normal string. The same code modification fixes both XSS challenges.
+**Fix:** Modified `search-result.component.ts` to remove the unsafe trust bypass for the search query and treat user input as a normal string. The same code modification fixes both XSS challenges.
 
 ### 5.1 DOM-Based XSS
 
 **Attack:** Malicious JavaScript was injected through the search input, causing it to execute in the browser.
 
-**Evidence:**
+**Proof:**
 
-| Before Fix (Port 3000) | After Fix (Port 3001) | WAF Only (Port 8090) |
+| **Before Fix (Port 3000)** | **After Fix (Port 3001)** | **WAF Only (Port 8090)** |
 |---|---|---|
-| ![DOM XSS Before Fix](EVIDENCE/XSS/DOM%20XSS%20-%20Before%20Fix%20%28Port%203000%29%20old.png) | ![DOM XSS After Fix](EVIDENCE/XSS/DOM%20XSS%20-%20After%20Fix%20%28Port%203000%29.png) | ![DOM XSS WAF](EVIDENCE/XSS/DOM%20XSS%20-%20WAF%20%28Port%208090%29.png) |
+| ![DOM XSS Before Fix](EVIDENCE/XSS/DOM%20XSS%20-%20Before%20Fix%20%28Port%203000%29.png) | ![DOM XSS After Fix](EVIDENCE/XSS/DOM%20XSS%20-%20After%20Fix%20%28Port%203001%29.png) | ![DOM XSS WAF](EVIDENCE/XSS/DOM%20XSS%20-%20WAF%20%28Port%208090%29.png) |
 
 **Results:**
+
 - Baseline (Port 3000): Attack succeeded.
 - Patched (Port 3001): Attack failed.
 - WAF (Port 8090): Attack succeeded. The WAF did not block the payload.
@@ -138,13 +135,14 @@ Modified `search-result.component.ts` to remove the unsafe trust bypass for the 
 
 **Attack:** The Bonus Payload was used to test whether the vulnerable search function allowed injected JavaScript to execute.
 
-**Evidence:**
+**Proof:**
 
-| Before Fix (Port 3000) | After Fix (Port 3001) | WAF Only (Port 8090) |
+| **Before Fix (Port 3000)** | **After Fix (Port 3001)** | **WAF Only (Port 8090)** |
 |---|---|---|
-| ![Bonus Payload Before Fix](EVIDENCE/XSS/Bonus%20Payload%20-%20Before%20Fix.png) | ![Bonus Payload After Fix](EVIDENCE/XSS/Bonus%20Payload%20-%20After%20Fix.png) | ![Bonus Payload WAF](EVIDENCE/XSS/Bonus%20Payload%20-%20WAF.png) |
+| ![Bonus Payload Before Fix](EVIDENCE/XSS/Bonus%20Payload%20-%20Before%20Fix%20%28Port%203000%29.png) | ![Bonus Payload After Fix](EVIDENCE/XSS/Bonus%20Payload%20-%20After%20Fix%20%28Port%203001%29.png) | ![Bonus Payload WAF](EVIDENCE/XSS/Bonus%20Payload%20-%20WAF%20%28Port%208090%29.png) |
 
 **Results:**
+
 - Baseline (Port 3000): Attack succeeded.
 - Patched (Port 3001): Attack failed.
 - WAF (Port 8090): Attack succeeded. The WAF did not block the payload.
@@ -153,7 +151,7 @@ Modified `search-result.component.ts` to remove the unsafe trust bypass for the 
 
 The same code modification addresses both XSS challenges.
 
-| Vulnerable Code (Old) | Fixed Code (New) | GitHub Code Changes (Before Push) |
+| **Vulnerable Code (Old)** | **Fixed Code (New)** | **GitHub Code Changes (Before Push)** |
 |---|---|---|
 | ![Vulnerable Code](EVIDENCE/XSS/Vulnerable%20code.png) | ![Fixed Code](EVIDENCE/XSS/Fixed%20code.png) | ![GitHub Diff](EVIDENCE/XSS/GitHub%20Diff%20Before%20and%20After%20Fix.png) |
 
