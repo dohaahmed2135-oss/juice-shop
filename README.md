@@ -17,6 +17,7 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
 | Nada |	IDOR (Broken Access Control) |	routes/basket.ts |	Completed |
 | Mariam | BAC (Broken Access Control) | routes/memory.ts, server.ts | Fixed - WAF-only comparison remaining |
 | Rawan | SQL Injection (SQLi) | `routes/login.ts`, `routes/search.ts` | Completed |
+| Fatma | XSS (DOM-based XSS & Bonus Payload) | `search-result.component.ts` | Completed |
 
 ## Evidence & Fixes 
 
