@@ -111,37 +111,37 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
 
 ## 5. Cross-Site Scripting (XSS)
 
-Issue: A Cross-Site Scripting (XSS) vulnerability was identified in the search function. User input was treated as trusted HTML using `bypassSecurityTrustHtml()`, allowing injected JavaScript to execute in the browser.
+Issue: A Cross-Site Scripting (XSS) vulnerability was identified in the search function. User input was explicitly treated as trusted HTML using `bypassSecurityTrustHtml()`, allowing injected JavaScript to execute in the browser.
 
-Fix: Modified `search-result.component.ts` to remove the unsafe trust bypass for the search query and treat user input as a normal string. This fix addresses both XSS challenges.
+Fix: Modified `search-result.component.ts` to remove the unsafe trust bypass for the search query and treat user input as a normal string. The same code fix addresses both XSS challenges.
 
 ### 5.1 DOM-Based XSS
 
-Attack: Malicious JavaScript was injected through the search input and executed in the browser.
+Attack: Malicious JavaScript was injected through the search input, causing it to execute in the browser.
 
 Proof:
 
-Before Fix (Port 3000) | After Fix (Port 3001) | WAF Only (Port 8090)
-
-[Before Screenshot] | [After Screenshot] | [WAF Screenshot]
+| Before Fix (Port 3000) | After Fix (Port 3001) | WAF Only (Port 8090) |
+|---|---|---|
+| ![Before Fix](IMAGE_LINK) | ![After Fix](IMAGE_LINK) | ![WAF Only](IMAGE_LINK) |
 
 ### 5.2 Bonus Payload
 
-Attack: The Bonus Payload challenge was used to test whether malicious JavaScript could execute through the vulnerable search function.
+Attack: The Bonus Payload was used to test whether the vulnerable search function allowed injected JavaScript to execute.
 
 Proof:
 
-Before Fix (Port 3000) | After Fix (Port 3001) | WAF Only (Port 8090)
-
-[Before Screenshot] | [After Screenshot] | [WAF Screenshot]
+| Before Fix (Port 3000) | After Fix (Port 3001) | WAF Only (Port 8090) |
+|---|---|---|
+| ![Before Fix](IMAGE_LINK) | ![After Fix](IMAGE_LINK) | ![WAF Only](IMAGE_LINK) |
 
 ### Code Comparison
 
-The same code change fixes both XSS challenges.
+The same code modification fixes both XSS challenges.
 
-Vulnerable Code (Old) | Fixed Code (New)
-
-[Old Code Screenshot] | [New Code Screenshot]
+| Vulnerable Code (Old) | Fixed Code (New) |
+|---|---|
+| ![Vulnerable Code](IMAGE_LINK) | ![Fixed Code](IMAGE_LINK) |
 
 ## Rebuilding this project
 
