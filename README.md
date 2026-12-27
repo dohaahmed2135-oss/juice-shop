@@ -109,6 +109,40 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
 | ![Vulnerable Code](<./EVIDENCE/SQL_injection/12-sqli-search-original-code.png>) | ![Fixed Code](<./EVIDENCE/SQL_injection/13-sqli-search-fixed-code.png>) |
 | Direct string interpolation | Parameterized search query |
 
+## 5. Cross-Site Scripting (XSS)
+
+Issue: A Cross-Site Scripting (XSS) vulnerability was identified in the search function. User input was treated as trusted HTML using `bypassSecurityTrustHtml()`, allowing injected JavaScript to execute in the browser.
+
+Fix: Modified `search-result.component.ts` to remove the unsafe trust bypass for the search query and treat user input as a normal string. This fix addresses both XSS challenges.
+
+### 5.1 DOM-Based XSS
+
+Attack: Malicious JavaScript was injected through the search input and executed in the browser.
+
+Proof:
+
+Before Fix (Port 3000) | After Fix (Port 3001) | WAF Only (Port 8090)
+
+[Before Screenshot] | [After Screenshot] | [WAF Screenshot]
+
+### 5.2 Bonus Payload
+
+Attack: The Bonus Payload challenge was used to test whether malicious JavaScript could execute through the vulnerable search function.
+
+Proof:
+
+Before Fix (Port 3000) | After Fix (Port 3001) | WAF Only (Port 8090)
+
+[Before Screenshot] | [After Screenshot] | [WAF Screenshot]
+
+### Code Comparison
+
+The same code change fixes both XSS challenges.
+
+Vulnerable Code (Old) | Fixed Code (New)
+
+[Old Code Screenshot] | [New Code Screenshot]
+
 ## Rebuilding this project
 
 **To run the baseline (unpatched) application:**
