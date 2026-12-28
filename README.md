@@ -18,7 +18,7 @@ Exploit each vulnerability and screenshot it, fix its source code then retest it
 | Mariam | BAC (Broken Access Control) | routes/memory.ts, server.ts | Fixed - WAF-only comparison remaining |
 | Rawan | SQL Injection (SQLi) | `routes/login.ts`, `routes/search.ts` | Completed |
 | Fatma | Cross-Site Scripting (XSS) | `search-result.component.ts` | Completed |
-
+| Reem | Insecure Deserialization | routes/b2bOrder.ts, routes/fileUpload.ts | Completed |
 ## Evidence & Fixes 
 
 ### 1. SSRF
@@ -154,6 +154,88 @@ The same code modification addresses both XSS challenges.
 | **Vulnerable Code (Old)** | **Fixed Code (New)** | **GitHub Code Changes (Before Push)** |
 |---|---|---|
 | ![Vulnerable Code](EVIDENCE/XSS/Vulnerable%20code.png) | ![Fixed Code](EVIDENCE/XSS/Fixed%20code.png) | ![GitHub Diff](EVIDENCE/XSS/GitHub%20Diff%20Before%20and%20After%20Fix.png) |
+## 6. Insecure Deserialization
+
+### 6.1 B2B Order Processing
+
+**Issue:**
+
+The B2B order endpoint (`routes/b2bOrder.ts`) used Node.js `vm.runInContext` and `safeEval` to evaluate user-controlled `orderLinesData` as JavaScript. Instead of treating the submitted order information as data, the application executed it as code. This unsafe handling could potentially lead to unintended code execution or resource exhaustion.
+
+**Attack Investigation:**
+
+We investigated the B2B order endpoint and explored the possibility of exploiting the unsafe evaluation of user input. An infinite-loop input was considered to investigate potential Denial of Service (DoS).
+
+However, the live attack was attempted after modifying the vulnerable implementation. Therefore, we could not confirm successful exploitation against the original version.
+
+**Fix:**
+
+The B2B order handler was modified to:
+- Remove `vm.runInContext` and `safeEval`.
+- Replace dynamic JavaScript evaluation with `JSON.parse()`.
+- Validate that `orderLinesData` is a string.
+- Enforce a maximum input size of 10,000 characters.
+- Reject malformed JSON and invalid input with HTTP 400 responses.
+
+The related unit test was also updated to submit valid JSON instead of a JavaScript expression.
+
+### 6.2 YAML Complaint Upload — Memory Bomb Investigation
+
+**Issue:**
+
+The original YAML complaint upload handler (`routes/fileUpload.ts`) processed uploaded YAML files using `js-yaml` through `yaml.load()`. The parsed data was then processed using Node.js VM functionality with a two-second timeout.
+
+The handler also contained logic related to the Juice Shop Memory Bomb challenge (`yamlBombChallenge`). Certain processing failures, such as an invalid string length or script execution timeout, could trigger the challenge.
+
+Processing untrusted YAML in this way can expose the application to resource-exhaustion risks.
+
+**Investigation and Fix:**
+
+We examined the YAML processing implementation and removed the previous processing path, including:
+- The `js-yaml` and `vm` imports.
+- YAML parsing and VM execution.
+- The associated Memory Bomb challenge-handling logic.
+
+The YAML complaint upload endpoint was changed to return HTTP 410, indicating that YAML complaint uploads are deprecated and are no longer processed.
+
+**Testing Results:**
+
+The updated B2B order unit tests were executed:
+
+| Test Result | Number |
+| :--- | :---: |
+| Passed | 5 |
+| Failed | 0 |
+| Skipped | 2 |
+
+The two skipped tests were related to infinite-loop and timeout attack scenarios. A successful live exploitation of the B2B endpoint or Memory Bomb challenge was not demonstrated.
+
+### 6.3 Modified Files
+
+| File | Changes |
+| :--- | :--- |
+| `routes/b2bOrder.ts` | Removed dynamic code execution and introduced JSON parsing and input validation. |
+| `routes/fileUpload.ts` | Removed YAML processing and Memory Bomb challenge-handling logic; deprecated YAML uploads with HTTP 410. |
+| `test/server/b2bOrder.unit.test.ts` | Updated test input to use valid JSON and checked the modified B2B order processing. |
+
+### 6.4 Evidence
+
+**B2B Order Processing **
+
+| Modified Code |
+| :---: |
+ ![Modified B2B Code](EVIDENCE/Insecure_deserialization/Screenshot 2026-12-28 191048.png) |
+
+**YAML Complaint Upload **
+
+ Modified Upload Handler |
+ :---: |
+ ![Modified YAML Code](EVIDENCE/Insecure_deserialization/Screenshot 2026-12-28 191716.png) |
+
+**Unit Testing**
+
+![B2B Unit Test Results](EVIDENCE/Insecure_deserialization/Screenshot 2026-12-28 192116.png)
+
 
 ## Rebuilding this project
 
