@@ -58,7 +58,7 @@ void describe('b2bOrder', () => {
 
   void it('returns order details when evaluation succeeds', () => {
     req.body.cid = 'B2B-123'
-    req.body.orderLinesData = '({ productId: 12, quantity: 1 })'
+req.body.orderLinesData = '{"productId":12,"quantity":1}'
 
     b2bOrder()(req, res, next)
 
