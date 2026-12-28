@@ -220,22 +220,17 @@ The two skipped tests were related to infinite-loop and timeout attack scenarios
 
 ### 6.4 Evidence
 
-**B2B Order Processing **
+**B2B Order Processing — Modified Code**
 
-| Modified Code |
-| :---: |
- ![Modified B2B Code](EVIDENCE/Insecure_deserialization/Screenshot 2026-12-28 191048.png) |
+![Modified B2B Code](./EVIDENCE/Insecure_deserialization/Screenshot%202026-12-28%20191048.png)
 
-**YAML Complaint Upload **
+**YAML Complaint Upload — Modified Handler**
 
- Modified Upload Handler |
- :---: |
- ![Modified YAML Code](EVIDENCE/Insecure_deserialization/Screenshot 2026-12-28 191716.png) |
+![Modified YAML Code](./EVIDENCE/Insecure_deserialization/Screenshot%202026-12-28%20191716.png)
 
-**Unit Testing**
+**Unit Testing Results**
 
-![B2B Unit Test Results](EVIDENCE/Insecure_deserialization/Screenshot 2026-12-28 192116.png)
-
+![B2B Unit Test Results](./EVIDENCE/Insecure_deserialization/Screenshot%202026-12-28%20192116.png)
 
 ## Rebuilding this project
 
